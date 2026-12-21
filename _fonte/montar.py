@@ -14,7 +14,7 @@ F = RAIZ / '_fonte'
 DOMINIO = 'https://costurandosonhosbrasil.com.br'
 # Enquanto o site estiver só no endereço de teste do GitHub (dffdacosta.github.io/costurando-sonhos-site/),
 # os links precisam começar com /costurando-sonhos-site. Quando o domínio apontar para o GitHub, troque para ''.
-BASE = '/costurando-sonhos-site'
+BASE = ''
 
 mapa = json.loads((F / 'mapa-midia.json').read_text())  # caminho no WordPress -> arquivo em midia/
 
@@ -133,4 +133,5 @@ urls = [DOMINIO + '/' + (e + '/' if e else '') for n, (e, _, _) in PAGINAS.items
                                   + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 (RAIZ / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n')
 (RAIZ / '.nojekyll').write_text('')
+(RAIZ / 'CNAME').write_text('costurandosonhosbrasil.com.br\n')
 print('ok sitemap.xml, robots.txt')
