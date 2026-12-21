@@ -64,10 +64,9 @@ PAGINAS = {
     'politica-de-trocas-e-devolucoes': ('politica-de-trocas-e-devolucoes', 'Política de trocas e devoluções | Costurando Sonhos Brasil', 'Como funcionam trocas e devoluções na Costurando Sonhos Brasil.'),
     'codigo-de-conduta-para-fornecedores': ('codigo-de-conduta-para-fornecedores', 'Código de conduta para fornecedores | Costurando Sonhos Brasil', 'Compromissos sociais e ambientais que pedimos aos nossos fornecedores.'),
     'politica-de-privacidade': ('politica-de-privacidade', 'Política de privacidade | Costurando Sonhos Brasil', 'Como tratamos e protegemos os seus dados pessoais, de acordo com a LGPD.'),
-    'painel-pedidos': ('painel-pedidos', 'Painel de pedidos | Costurando Sonhos Brasil', 'Área interna da equipe.'),
     '404': ('404', 'Página não encontrada | Costurando Sonhos Brasil', 'Página não encontrada.'),
 }
-NAO_INDEXAR = {'painel-pedidos', '404'}
+NAO_INDEXAR = {'404'}
 
 
 def com_base(html):
