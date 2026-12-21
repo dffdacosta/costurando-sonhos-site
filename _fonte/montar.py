@@ -41,7 +41,6 @@ URL_FONTES = fontes.group(1)
 js = (F / 'csb.js').read_text()
 cab = (F / 'cabecalho.html').read_text()
 rod = (F / 'rodape.html').read_text()
-banner = (F / 'banner-hnk.html').read_text()
 
 # arquivo de origem: (endereço, título, descrição)
 PAGINAS = {
@@ -110,8 +109,6 @@ HEAD_CSB = f'''<link rel="preconnect" href="https://fonts.googleapis.com">
 
 for nome, (endereco, titulo, descricao) in PAGINAS.items():
     corpo = (F / 'paginas' / f'{nome}.html').read_text()
-    corpo = corpo.replace('@@BANNER_HNK@@', banner)
-    corpo = corpo.replace('@@BANNER_HNK_COMENTADO@@', re.sub(r'<!--(.*?)-->', r'[\1]', banner, flags=re.S))
     html = documento(titulo, descricao, endereco, ajusta_links(cab + '\n' + corpo + '\n' + rod),
                      indexar=nome not in NAO_INDEXAR, extra_head=HEAD_CSB)
     if nome == '404':
@@ -123,20 +120,6 @@ for nome, (endereco, titulo, descricao) in PAGINAS.items():
     destino.parent.mkdir(exist_ok=True)
     destino.write_text(html)
     print('ok', destino.relative_to(RAIZ))
-
-# Página da campanha Heineken Green Your City: tem visual próprio, sem o cabeçalho/rodapé do site.
-hnk = (F / 'hnk-pagina-wp.html').read_text()
-inicio = hnk.index('<style>')
-fim = hnk.rindex('</script>') + len('</script>')
-hnk = hnk[inicio:fim]
-hnk = re.sub(r'\.elementor:has\(#csb-lp\),\.elementor \*:has\(#csb-lp\)\{[^}]*\}', '', hnk)
-hnk = ajusta_links(hnk)
-(RAIZ / 'heineken-green-your-city').mkdir(exist_ok=True)
-(RAIZ / 'heineken-green-your-city' / 'index.html').write_text(documento(
-    'Heineken Green Your City | Costurando Sonhos Brasil',
-    'Peças feitas com as lonas do festival Primavera Sound, em parceria com o Green Your City Lab da Heineken.',
-    'heineken-green-your-city', hnk))
-print('ok heineken-green-your-city/index.html')
 
 # sitemap
 urls = [DOMINIO + '/' + (e + '/' if e else '') for n, (e, _, _) in PAGINAS.items() if n not in NAO_INDEXAR]

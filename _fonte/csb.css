@@ -309,8 +309,6 @@ body.admin-bar .csb .topo{top:46px}
 .csb .whats:hover{transform:scale(1.06)}
 .csb .whats svg{width:28px;height:28px}
 
-/* banner Heineken (estilos próprios em #csb-lp) */
-.csb .banner-hnk{margin:0}
 
 /* animação de entrada */
 .csb .revela{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
