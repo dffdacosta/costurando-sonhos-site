@@ -12,6 +12,9 @@ import json, pathlib, re
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 F = RAIZ / '_fonte'
 DOMINIO = 'https://costurandosonhosbrasil.com.br'
+# Enquanto o site estiver só no endereço de teste do GitHub (dffdacosta.github.io/costurando-sonhos-site/),
+# os links precisam começar com /costurando-sonhos-site. Quando o domínio apontar para o GitHub, troque para ''.
+BASE = '/costurando-sonhos-site'
 
 mapa = json.loads((F / 'mapa-midia.json').read_text())  # caminho no WordPress -> arquivo em midia/
 
@@ -67,10 +70,14 @@ PAGINAS = {
 NAO_INDEXAR = {'painel-pedidos', '404'}
 
 
+def com_base(html):
+    return re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{BASE}/', html)
+
+
 def documento(titulo, descricao, endereco, corpo, indexar=True, extra_head=''):
     url = DOMINIO + '/' + (endereco + '/' if endereco else '')
     robots = '' if indexar else '<meta name="robots" content="noindex">\n'
-    return f'''<!DOCTYPE html>
+    return com_base(f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -93,7 +100,7 @@ def documento(titulo, descricao, endereco, corpo, indexar=True, extra_head=''):
 {corpo}
 </body>
 </html>
-'''
+''')
 
 
 HEAD_CSB = f'''<link rel="preconnect" href="https://fonts.googleapis.com">
