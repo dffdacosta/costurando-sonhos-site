@@ -115,8 +115,20 @@ HEAD_CSB = f'''<link rel="preconnect" href="https://fonts.googleapis.com">
 
 for nome, (endereco, titulo, descricao) in PAGINAS.items():
     corpo = (F / 'paginas' / f'{nome}.html').read_text()
+    extra = HEAD_CSB
+    if nome == '404':
+        # Links antigos do WordPress (/wp-content/uploads/...) levam para o mesmo arquivo em /midia/
+        redirecionar = {'/wp-content/uploads/' + k: '/' + v for k, v in mapa.items()}
+        # versões antigas dos relatórios, substituídas no WordPress
+        for antigo, novo in {'2025/07/RELATORIO-SOCIAL-ICSB-2022.pdf': '2025/12/RELATORIO-SOCIAL-ICSB-2022-1.pdf',
+                             '2025/07/RELATORIO-SOCIAL-ICSB-2022-1.pdf': '2025/12/RELATORIO-SOCIAL-ICSB-2022-1.pdf',
+                             '2025/07/RELATORIO-SOCIAL-ICSB-2023.pdf': '2025/12/RELATORIO-SOCIAL-ICSB-2023-1.pdf',
+                             '2025/07/RELATORIO-SOCIAL-ICSB-2024.pdf': '2025/12/RELATORIO-SOCIAL-ICSB-2024-2.pdf'}.items():
+            redirecionar['/wp-content/uploads/' + antigo] = '/' + mapa[novo]
+        extra = ('<script>(function(){var m=' + json.dumps(redirecionar) + ';var d=m[location.pathname];'
+                 'if(d)location.replace(d);})();</script>\n') + extra
     html = documento(titulo, descricao, endereco, ajusta_links(cab + '\n' + corpo + '\n' + rod),
-                     indexar=nome not in NAO_INDEXAR, extra_head=HEAD_CSB)
+                     indexar=nome not in NAO_INDEXAR, extra_head=extra)
     if nome == '404':
         destino = RAIZ / '404.html'
     elif endereco:
